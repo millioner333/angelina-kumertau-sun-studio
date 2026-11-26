@@ -5,8 +5,6 @@ import { checkCaptcha, newCaptcha, type Captcha } from "@/lib/captcha";
 import { HERO_VIDEO } from "@/lib/media";
 import { sendBooking } from "@/lib/booking.functions";
 
-const PHONE_TEL = "+79279499177";
-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -45,7 +43,7 @@ const T = {
     name: "Ваше имя", phone: "Телефон", captcha: "Подтвердите, что вы не робот:", send: "Отправить заявку",
     errCaptcha: "Неверный ответ, попробуйте ещё раз", errFields: "Заполните имя и телефон",
     ok: "Спасибо! Мы скоро свяжемся с вами.",
-    city: "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16", call: "Созвониться", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", sending: "Отправляем…",
+    city: "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", sending: "Отправляем…",
     privacy: "Политика конфиденциальности",
   },
   en: {
@@ -70,7 +68,7 @@ const T = {
     name: "Your name", phone: "Phone", captcha: "Confirm you're human:", send: "Send request",
     errCaptcha: "Wrong answer, please try again", errFields: "Please enter your name and phone",
     ok: "Thank you! We'll be in touch soon.",
-    city: "Kumertau, Karl Marx St. 29, 5th floor, studio 16", call: "Call us", errSend: "Could not send. Please give us a call.", sending: "Sending…",
+    city: "Kumertau, Karl Marx St. 29, 5th floor, studio 16", errSend: "Could not send. Please give us a call.", sending: "Sending…",
     privacy: "Privacy policy",
   },
 } as const;
@@ -116,7 +114,6 @@ function Index() {
           <div className="reveal mt-10 flex flex-wrap gap-4" style={{ animationDelay: ".45s" }}>
             <a href="#book" className="bg-gold-gradient shadow-glow rounded-full px-8 py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">{t.cta}</a>
             <a href="#services" className="rounded-full border px-8 py-4 text-sm uppercase tracking-widest transition-colors hover:border-primary hover:text-primary">{t.more}</a>
-            <a href={`tel:${PHONE_TEL}`} aria-label="Позвонить +7 927 949-91-77" className="rounded-full border border-primary px-8 py-4 text-sm uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground">📞 {t.call}</a>
           </div>
         </div>
       </section>
