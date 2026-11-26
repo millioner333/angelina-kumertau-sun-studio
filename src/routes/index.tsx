@@ -116,7 +116,7 @@ function Index() {
           <div className="reveal mt-10 flex flex-wrap gap-4" style={{ animationDelay: ".45s" }}>
             <a href="#book" className="bg-gold-gradient shadow-glow rounded-full px-8 py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">{t.cta}</a>
             <a href="#services" className="rounded-full border px-8 py-4 text-sm uppercase tracking-widest transition-colors hover:border-primary hover:text-primary">{t.more}</a>
-            <a href={`tel:${PHONE_TEL}`} className="rounded-full border border-primary px-8 py-4 text-sm uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground">📞 {t.call}</a>
+            <a href={`tel:${PHONE_TEL}`} aria-label="Позвонить +7 927 949-91-77" className="rounded-full border border-primary px-8 py-4 text-sm uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground">📞 {t.call}</a>
           </div>
         </div>
       </section>
