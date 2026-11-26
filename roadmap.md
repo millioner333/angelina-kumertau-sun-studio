@@ -1,0 +1,8 @@
+- [x] Add shared cookie preferences and privacy links to every page.
+- [x] Require purpose-specific booking consent and provide withdrawal/deletion instructions.
+- [x] Update the site-specific policy with actual tracking and processing details.
+- [x] Verify consent controls, forms and mobile presentation.
+- [x] Apply confirmed INN 026206690993 and self-employed status everywhere.
+- [x] Reflect the owner's confirmed indefinite Telegram retention, without claiming it is lawful.
+- [ ] Confirm operator postal address and e-mail (waiting for owner).
+- [ ] Submit Roskomnadzor notification (waiting for complete operator information and authorized submission).

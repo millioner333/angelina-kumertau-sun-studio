@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { LegalLinks } from "@/components/privacy-controls";
 
 const PHONE_TEL = "+79279499177";
 const PHONE_VIEW = "8 (927) 949-91-77";
@@ -39,18 +40,20 @@ const T = {
     intro:
       "Страница описывает, какие данные собирает сайт студии моментального загара ANGELINA, зачем они нужны и кому передаются.",
     operatorTitle: "Оператор данных",
-    operatorName: "ИП Кожаров Артём Игоревич",
+    operatorName: "Кожаров Артём Игоревич, самозанятый",
     operatorStudio: "Студия моментального загара ANGELINA",
     addressLabel: "Адрес",
     phoneLabel: "Телефон",
     ogrnLabel: "ОГРНИП",
+    innLabel: "ИНН",
+    legalAddressLabel: "Почтовый адрес оператора",
     emailLabel: "E-mail",
     pending: "не указан — будет добавлен после уточнения",
     dataTitle: "Какие данные мы собираем",
     dataItems: [
       [
         "Форма записи",
-        "Имя и телефон, которые вы вводите, плюс язык сайта. Данные уходят оператору в мессенджер Telegram и не сохраняются в базе на сайте.",
+        "Имя и телефон, которые вы вводите, язык сайта, отметка о согласии, редакция согласия и время получения заявки. Эти данные передаются оператору через Telegram для обратного звонка и согласования записи на процедуру. Базы заявок на сайте нет; данные хранятся в переписке оператора. Рассылки, реклама и сведения о здоровье этой формой не собираются.",
       ],
       [
         "Защита формы (капча)",
@@ -63,7 +66,7 @@ const T = {
     ],
     analyticsTitle: "Статистика посещений",
     analyticsLead:
-      "На сайте работает статистика посещений от Lovable. Она использует cookies и ничего не сохраняет на устройстве посетителя, не хранит IP-адреса и не определяет, кто именно зашёл на сайт.",
+      "На сайте работает статистика посещений от Lovable. Она не использует cookies, ничего не сохраняет на устройстве посетителя, не хранит IP-адреса и не определяет, кто именно зашёл на сайт.",
     analyticsRecords: [
       "какие страницы открывают и откуда пришёл посетитель;",
       "страну, браузер, операционную систему и тип устройства (компьютер, телефон или планшет);",
@@ -71,12 +74,12 @@ const T = {
       "клики по кнопкам и ссылкам.",
     ],
     analyticsKept:
-      "Подробные данные хранятся 90 дней, ежедневные сводки — один год. Эти данные собирает для нас Lovable; как Lovable обращается с ними — в политике Lovable.",
+      "Подробные данные хранятся 90 дней, ежедневные сводки — один год. Lovable собирает эти данные для нас. Политика конфиденциальности Lovable объясняет, как он их обрабатывает:",
     analyticsBanner:
-      "Cookie-баннера на сайте нет, поэтому перечисленное записывается для каждого посетителя.",
+      "Баннер запрашивает выбор у всех посетителей и передаёт его в Google Consent Mode: клики учитываются только после принятия аналитической категории. Если браузер передаёт Global Privacy Control, клики не учитываются даже после принятия. Посещения страниц, время на странице, скорость загрузки и ошибки учитываются для каждого посетителя независимо от выбора, без cookies и без определения личности. Выбор хранится в браузере до 12 месяцев; после отказа баннер повторно спрашивает через 183 дня.",
     purposeTitle: "Зачем мы это делаем",
     purposeText:
-      "Чтобы перезвонить по заявке и записать вас на процедуру, а также чтобы понять, какие разделы сайта стоит улучшить.",
+      "Имя и телефон используются только для обратного звонка и согласования записи на процедуру. Основание — отдельное добровольное согласие в форме, без заранее установленной отметки. Статистика служит для оценки посещаемости, исправления ошибок и улучшения сайта; разрешение на клики задаётся отдельно в настройках cookies. Согласие на запись не означает согласия на рекламу.",
     sharingTitle: "Кому передаются данные",
     sharingItems: [
       ["Telegram", "доставляет заявку оператору студии."],
@@ -87,16 +90,18 @@ const T = {
       "Данные не продаются и не передаются рекламным сетям. Оплата на сайте не принимается, платёжные данные не собираются.",
     storageTitle: "Сроки хранения",
     storageText:
-      "Заявка остаётся в переписке оператора в Telegram, пока её не перестанут использовать; вы можете попросить удалить её раньше.",
+      "По подтверждению оператора заявки и отметки о согласии в Telegram сейчас хранятся бессрочно. Бессрочное хранение не является автоматически допустимым: после достижения цели обработки данные должны быть удалены, если нет отдельного законного основания для их дальнейшего хранения. Автоматическое удаление переписки сайтом не настроено; удаление выполняет оператор вручную по запросу. Сроки статистики и сохранения выбора cookies указаны выше. Сам сайт не хранит введённые данные в localStorage и очищает поля после успешной отправки.",
     rightsTitle: "Ваши права",
     rightsText:
-      "Вы можете попросить уточнить или удалить ваши данные. Напишите или позвоните оператору — способ связи указан выше.",
+      "Вы можете получить сведения об обработке и получателях, запросить доступ к своим данным, исправление, прекращение обработки или удаление, а также отозвать согласие и обратиться в Роскомнадзор. Для отзыва или удаления свяжитесь с оператором по указанному телефону либо лично в студии; назовите телефон из заявки и примерную дату обращения, чтобы оператор нашёл запись. Не отправляйте паспорт через форму. Оператор подтверждает запрос и вручную удаляет доступные ему сообщения с заявкой и отметкой согласия в Telegram, если нет законных оснований для дальнейшего хранения; срок и результат сообщает вам. Удаление копий у получателей и технических резервных копий Telegram сайт не может гарантировать. E-mail для письменных запросов пока не подтверждён. Запрос не отменяет законность обработки до отзыва.",
+    cookiesTitle: "Cookies и защита данных",
+    cookiesText: "Техническая категория необходима для работы сайта: хостинг Lovable устанавливает строго необходимый cookie, а выбор категорий сохраняется сайтом в localStorage. Аналитическая категория предоставляется Lovable. Маркетинговые сервисы не подключены, эта категория пока не используется. Изменить выбор можно в «Настройках cookies» внизу любой страницы. Предпросмотр доступен по HTTPS; адрес сайта после публикации также предоставляется по HTTPS. Доставка заявки в Telegram выполняется по HTTPS. Шифрование соединения не заменяет требования к хранению, доступу и локализации персональных данных; параметры инфраструктуры и передачи зарубежным сервисам оператору нужно проверить до начала обработки.",
     changesTitle: "Изменения",
     changesText:
-      "Новая редакция появляется на этой странице. Пока ОГРНИП и e-mail не указаны, они будут добавлены после уточнения.",
+      "Новая редакция появляется на этой странице. Пока e-mail и почтовый адрес оператора не указаны, они будут добавлены после уточнения.",
     contact: "Позвонить оператору",
     footerNote:
-      "ОГРНИП и e-mail оператора пока не указаны — их добавят после уточнения.",
+      "Почтовый адрес оператора и e-mail пока не подтверждены. Адрес выше — адрес студии. Уведомление Роскомнадзору этим сайтом не подано.",
   },
   en: {
     back: "Home",
@@ -105,18 +110,20 @@ const T = {
     intro:
       "This page explains what data the ANGELINA instant tanning studio website collects, why it is needed and who receives it.",
     operatorTitle: "Data controller",
-    operatorName: "Individual entrepreneur Kozharov Artem Igorevich",
+    operatorName: "Kozharov Artem Igorevich, self-employed",
     operatorStudio: "ANGELINA instant tanning studio",
     addressLabel: "Address",
     phoneLabel: "Phone",
     ogrnLabel: "Registration number (OGRNIP)",
+    innLabel: "Tax identification number (INN)",
+    legalAddressLabel: "Operator postal address",
     emailLabel: "E-mail",
     pending: "not filled in yet — to be added once confirmed",
     dataTitle: "What data we collect",
     dataItems: [
       [
         "Booking form",
-        "The name and phone number you enter, plus the site language. They are sent to the operator through the Telegram messenger and are not stored in a database on the site.",
+        "Your name and phone number, site language, consent confirmation, consent version and request receipt time are sent to the operator through Telegram for a callback and booking. There is no booking database on the site; requests remain in the operator's chat. This form does not collect health data or subscribe you to advertising or newsletters.",
       ],
       [
         "Form protection (captcha)",
@@ -139,10 +146,10 @@ const T = {
     analyticsKept:
       "Detailed data is kept for 90 days, daily summaries for a year. Lovable collects this data for us; Lovable's privacy policy explains how it handles it.",
     analyticsBanner:
-      "The site has no cookie banner, so all of the above is recorded for every visitor.",
+      "All visitors are asked for their choice, which is sent to Google Consent Mode. Clicks are recorded only after analytics acceptance, and never when the browser sends Global Privacy Control, even after acceptance. Page visits, time on page, page speed and errors are recorded for every visitor regardless of their choice, without cookies and without identifying anyone. Choices are saved in the browser for up to 12 months; refusal is asked about again after 183 days.",
     purposeTitle: "Why we do this",
     purposeText:
-      "To call you back about a request and book your session, and to see which parts of the site are worth improving.",
+      "Your name and phone number are used for a callback and arranging your session, based on separate voluntary consent with an initially unchecked box. Statistics help measure visits and fix errors. Click permission is a separate cookie setting. Booking consent is not advertising consent.",
     sharingTitle: "Who receives the data",
     sharingItems: [
       ["Telegram", "delivers the booking request to the studio operator."],
@@ -153,16 +160,18 @@ const T = {
       "Data is never sold and never shared with advertising networks. No payment is taken on the site, so no payment data is collected.",
     storageTitle: "How long we keep it",
     storageText:
-      "A request stays in the operator's Telegram chat until it is no longer needed; you can ask for it to be deleted sooner.",
+      "The operator confirms that Telegram requests and consent records are currently kept indefinitely. Indefinite retention is not automatically lawful: once the processing purpose is achieved, data must be deleted unless a separate legal retention ground applies. The site does not automatically delete chat messages; the operator handles deletion requests manually. Analytics and preference retention periods are stated above. Form data is not saved in localStorage and fields are cleared after a successful submission.",
     rightsTitle: "Your rights",
     rightsText:
-      "You can ask us to correct or delete your data. Call or write to the operator using the contact details above.",
+      "You can request information about processing and recipients, access, correction, cessation or deletion; withdraw consent; or contact Roskomnadzor. Call the operator at the number above or visit the studio, giving your booking phone number and approximate request date so the record can be found. Do not send your passport through the form. The operator confirms the request and manually deletes available Telegram messages and consent records unless lawful retention grounds apply, and communicates the timeframe and outcome. The site cannot guarantee deletion of recipients' copies or Telegram backups. The e-mail for written requests is not yet confirmed. Withdrawal does not invalidate earlier lawful processing.",
+    cookiesTitle: "Cookies and data security",
+    cookiesText: "Necessary tools operate the site: Lovable hosting sets a strictly necessary cookie, and the site saves category choices in localStorage. Analytics is provided by Lovable. No marketing services are connected; that category is currently unused. Reopen Cookie settings from any page footer. The preview uses HTTPS, and hosting provides an HTTPS address after publication. Requests to Telegram also use HTTPS. Encryption does not replace data retention, access and localization requirements; the operator must check infrastructure and overseas transfers before processing begins.",
     changesTitle: "Changes",
     changesText:
-      "A new version appears on this page. The registration number and e-mail are still missing and will be added once confirmed.",
+      "A new version appears on this page. The operator postal address and e-mail are still missing and will be added once confirmed.",
     contact: "Call the operator",
     footerNote:
-      "The operator's registration number and e-mail are not filled in yet — they will be added once confirmed.",
+      "The operator postal address and e-mail are not confirmed. The address above is the studio location. This site has not submitted a Roskomnadzor notification.",
   },
 } as const;
 
@@ -227,7 +236,11 @@ function PrivacyPage() {
               </dd>
             </div>
             <div className="flex flex-wrap justify-between gap-2 border-b py-3">
-              <dt className="text-muted-foreground">{t.ogrnLabel}</dt>
+              <dt className="text-muted-foreground">{t.innLabel}</dt>
+              <dd>026206690993</dd>
+            </div>
+            <div className="flex flex-wrap justify-between gap-2 border-b py-3">
+              <dt className="text-muted-foreground">{t.legalAddressLabel}</dt>
               <dd className="italic text-muted-foreground">{t.pending}</dd>
             </div>
             <div className="flex flex-wrap justify-between gap-2 py-3">
@@ -307,6 +320,11 @@ function PrivacyPage() {
         </section>
 
         <section className="mt-14">
+          <h2 className="font-display text-3xl">{t.cookiesTitle}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.cookiesText}</p>
+        </section>
+
+        <section className="mt-14">
           <h2 className="font-display text-3xl">{t.changesTitle}</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.changesText}</p>
         </section>
@@ -326,6 +344,7 @@ function PrivacyPage() {
           {t.contact}: {PHONE_VIEW}
         </a>
         <p className="mt-6 text-xs text-muted-foreground/60">© {new Date().getFullYear()} ANGELINA</p>
+        <div className="mt-5"><LegalLinks lang={lang} /></div>
       </footer>
     </div>
   );

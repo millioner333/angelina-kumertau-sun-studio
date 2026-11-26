@@ -4,6 +4,11 @@ import photo from "@/assets/angelina_tan.png.asset.json";
 import { checkCaptcha, newCaptcha, type Captcha } from "@/lib/captcha";
 import { HERO_VIDEO } from "@/lib/media";
 import { sendBooking } from "@/lib/booking.functions";
+import { useServerFn } from "@tanstack/react-start";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { LegalLinks } from "@/components/privacy-controls";
+import { BOOKING_CONSENT_VERSION, bookingSchema } from "@/lib/booking-consent";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,6 +50,9 @@ const T = {
     ok: "Спасибо! Мы скоро свяжемся с вами.",
     city: "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", sending: "Отправляем…",
     privacy: "Политика конфиденциальности",
+    consent: "Даю самозанятому Кожарову Артёму Игоревичу (ИНН 026206690993) согласие на обработку моего имени и телефона для обратного звонка и записи на процедуру ANGELINA, включая передачу заявки оператору через Telegram.",
+    withdrawal: "Отозвать согласие или запросить удаление данных можно у оператора — контакты и порядок указаны в политике.",
+    errConsent: "Для отправки заявки необходимо согласие на обработку данных.",
   },
   en: {
     nav: ["Services", "How it works", "Prices", "Book"],
@@ -70,6 +78,9 @@ const T = {
     ok: "Thank you! We'll be in touch soon.",
     city: "Kumertau, Karl Marx St. 29, 5th floor, studio 16", errSend: "Could not send. Please give us a call.", sending: "Sending…",
     privacy: "Privacy policy",
+    consent: "I consent to self-employed Kozharov Artem Igorevich (INN 026206690993) processing my name and phone number to call me back and book an ANGELINA session, including sending the request to the operator via Telegram.",
+    withdrawal: "You can withdraw consent or request deletion by contacting the operator; contact details and instructions are in the policy.",
+    errConsent: "Consent to data processing is required to send a booking request.",
   },
 } as const;
 
@@ -181,9 +192,7 @@ function Index() {
       <footer className="border-t py-12 text-center">
         <div className="font-display text-3xl tracking-[0.3em] text-gold-gradient">ANGELINA</div>
         <p className="mt-3 text-sm text-muted-foreground">{t.city}</p>
-        <p className="mt-6 text-xs text-muted-foreground/60">
-          <Link to="/privacy" className="underline-offset-4 hover:text-primary hover:underline">{t.privacy}</Link>
-        </p>
+        <div className="mt-6"><LegalLinks lang={lang} /></div>
         <p className="mt-2 text-xs text-muted-foreground/60">© {new Date().getFullYear()} ANGELINA</p>
       </footer>
     </div>
@@ -191,6 +200,8 @@ function Index() {
 }
 
 function BookForm({ t, lang }: { t: (typeof T)[Lang]; lang: Lang }) {
+  const sendBookingFn = useServerFn(sendBooking);
+  const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [cap, setCap] = useState<Captcha>({ a: 3, b: 4 });
   const [ans, setAns] = useState("");
@@ -202,10 +213,14 @@ function BookForm({ t, lang }: { t: (typeof T)[Lang]; lang: Lang }) {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!consent) return setErr(t.errConsent);
     if (!name.trim() || !phone.trim()) return setErr(t.errFields);
     if (!checkCaptcha(cap, ans)) { setErr(t.errCaptcha); setCap(newCaptcha()); setAns(""); return; }
     setErr(""); setBusy(true);
-    try { await sendBooking({ data: { name, phone, lang } }); setDone(true); }
+    try {
+      const data = bookingSchema.parse({ name, phone, lang, consent, consentVersion: BOOKING_CONSENT_VERSION });
+      await sendBookingFn({ data }); setDone(true); setName(""); setPhone(""); setAns(""); setConsent(false);
+    }
     catch { setErr(t.errSend); }
     finally { setBusy(false); }
   };
@@ -226,10 +241,15 @@ function BookForm({ t, lang }: { t: (typeof T)[Lang]; lang: Lang }) {
               <span className="flex-1 text-sm text-muted-foreground">{t.captcha} <b className="font-display text-xl text-primary">{cap.a} + {cap.b} = ?</b></span>
               <input aria-label="captcha" inputMode="numeric" className="w-16 rounded-md border bg-background/50 px-2 py-2 text-center outline-none focus:border-primary" value={ans} onChange={(e) => setAns(e.target.value)} maxLength={2} />
             </div>
-            {err && <p className="text-sm text-destructive">{err}</p>}
-            <button disabled={busy} className="w-full disabled:opacity-60 rounded-full bg-gold-gradient py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]">{busy ? t.sending : t.send}</button>
+            <div className="flex items-start gap-3">
+              <Checkbox id="booking-consent" checked={consent} onCheckedChange={value => setConsent(value === true)} disabled={busy} className="mt-1" />
+              <label htmlFor="booking-consent" className="text-xs leading-relaxed text-muted-foreground">{t.consent}</label>
+            </div>
+            {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+            <Button type="submit" disabled={busy} className="h-auto w-full whitespace-normal rounded-full bg-gold-gradient py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground">{busy ? t.sending : t.send}</Button>
           </form>
         )}
+        <p className="mt-5 text-xs leading-relaxed text-muted-foreground"><Link to="/privacy" className="text-primary underline underline-offset-4">{t.privacy}</Link><br />{t.withdrawal}</p>
       </div>
     </section>
   );
