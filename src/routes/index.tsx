@@ -6,7 +6,6 @@ import { HERO_VIDEO } from "@/lib/media";
 import { sendBooking } from "@/lib/booking.functions";
 
 const PHONE_TEL = "+79279499177";
-const PHONE_VIEW = "8 (927) 949-91-77";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -185,7 +184,6 @@ function Index() {
       <footer className="border-t py-12 text-center">
         <div className="font-display text-3xl tracking-[0.3em] text-gold-gradient">ANGELINA</div>
         <p className="mt-3 text-sm text-muted-foreground">{t.city}</p>
-        <a href={`tel:${PHONE_TEL}`} className="mt-6 inline-block rounded-full bg-gold-gradient px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">📞 {t.call}: {PHONE_VIEW}</a>
         <p className="mt-6 text-xs text-muted-foreground/60">
           <Link to="/privacy" className="underline-offset-4 hover:text-primary hover:underline">{t.privacy}</Link>
         </p>
@@ -235,7 +233,6 @@ function BookForm({ t, lang }: { t: (typeof T)[Lang]; lang: Lang }) {
             <button disabled={busy} className="w-full disabled:opacity-60 rounded-full bg-gold-gradient py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]">{busy ? t.sending : t.send}</button>
           </form>
         )}
-        <a href={`tel:${PHONE_TEL}`} className="mt-6 block text-center text-sm text-primary hover:underline">📞 {t.call}: {PHONE_VIEW}</a>
       </div>
     </section>
   );
