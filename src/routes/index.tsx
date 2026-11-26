@@ -3,6 +3,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import photo from "@/assets/angelina_tan.png.asset.json";
 import { checkCaptcha, newCaptcha, type Captcha } from "@/lib/captcha";
 import { HERO_VIDEO } from "@/lib/media";
+import { sendBooking } from "@/lib/booking.functions";
+
+const PHONE_TEL = "+79279499177";
+const PHONE_VIEW = "8 (927) 949-91-77";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,7 +46,7 @@ const T = {
     name: "Ваше имя", phone: "Телефон", captcha: "Подтвердите, что вы не робот:", send: "Отправить заявку",
     errCaptcha: "Неверный ответ, попробуйте ещё раз", errFields: "Заполните имя и телефон",
     ok: "Спасибо! Мы скоро свяжемся с вами.",
-    city: "г. Кумертау, Республика Башкортостан",
+    city: "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16", call: "Созвониться", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", sending: "Отправляем…",
   },
   en: {
     nav: ["Services", "How it works", "Prices", "Book"],
@@ -66,7 +70,7 @@ const T = {
     name: "Your name", phone: "Phone", captcha: "Confirm you're human:", send: "Send request",
     errCaptcha: "Wrong answer, please try again", errFields: "Please enter your name and phone",
     ok: "Thank you! We'll be in touch soon.",
-    city: "Kumertau, Republic of Bashkortostan",
+    city: "Kumertau, Karl Marx St. 29, 5th floor, studio 16", call: "Call us", errSend: "Could not send. Please give us a call.", sending: "Sending…",
   },
 } as const;
 
@@ -111,6 +115,7 @@ function Index() {
           <div className="reveal mt-10 flex flex-wrap gap-4" style={{ animationDelay: ".45s" }}>
             <a href="#book" className="bg-gold-gradient shadow-glow rounded-full px-8 py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">{t.cta}</a>
             <a href="#services" className="rounded-full border px-8 py-4 text-sm uppercase tracking-widest transition-colors hover:border-primary hover:text-primary">{t.more}</a>
+            <a href={`tel:${PHONE_TEL}`} className="rounded-full border border-primary px-8 py-4 text-sm uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground">📞 {t.call}</a>
           </div>
         </div>
       </section>
@@ -173,18 +178,20 @@ function Index() {
         <p className="mt-6 text-center text-xs text-muted-foreground">{t.priceNote}</p>
       </section>
 
-      <BookForm t={t} />
+      <BookForm t={t} lang={lang} />
 
       <footer className="border-t py-12 text-center">
         <div className="font-display text-3xl tracking-[0.3em] text-gold-gradient">ANGELINA</div>
         <p className="mt-3 text-sm text-muted-foreground">{t.city}</p>
+        <a href={`tel:${PHONE_TEL}`} className="mt-6 inline-block rounded-full bg-gold-gradient px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">📞 {t.call}: {PHONE_VIEW}</a>
         <p className="mt-6 text-xs text-muted-foreground/60">© {new Date().getFullYear()} ANGELINA</p>
       </footer>
     </div>
   );
 }
 
-function BookForm({ t }: { t: (typeof T)[Lang] }) {
+function BookForm({ t, lang }: { t: (typeof T)[Lang]; lang: Lang }) {
+  const [busy, setBusy] = useState(false);
   const [cap, setCap] = useState<Captcha>({ a: 3, b: 4 });
   const [ans, setAns] = useState("");
   const [name, setName] = useState("");
@@ -193,11 +200,14 @@ function BookForm({ t }: { t: (typeof T)[Lang] }) {
   const [done, setDone] = useState(false);
   useEffect(() => setCap(newCaptcha()), []);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return setErr(t.errFields);
     if (!checkCaptcha(cap, ans)) { setErr(t.errCaptcha); setCap(newCaptcha()); setAns(""); return; }
-    setErr(""); setDone(true);
+    setErr(""); setBusy(true);
+    try { await sendBooking({ data: { name, phone, lang } }); setDone(true); }
+    catch { setErr(t.errSend); }
+    finally { setBusy(false); }
   };
   const input = "w-full rounded-md border bg-background/50 px-4 py-3 outline-none transition-colors focus:border-primary";
 
@@ -217,9 +227,10 @@ function BookForm({ t }: { t: (typeof T)[Lang] }) {
               <input aria-label="captcha" inputMode="numeric" className="w-16 rounded-md border bg-background/50 px-2 py-2 text-center outline-none focus:border-primary" value={ans} onChange={(e) => setAns(e.target.value)} maxLength={2} />
             </div>
             {err && <p className="text-sm text-destructive">{err}</p>}
-            <button className="w-full rounded-full bg-gold-gradient py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]">{t.send}</button>
+            <button disabled={busy} className="w-full disabled:opacity-60 rounded-full bg-gold-gradient py-4 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]">{busy ? t.sending : t.send}</button>
           </form>
         )}
+        <a href={`tel:${PHONE_TEL}`} className="mt-6 block text-center text-sm text-primary hover:underline">📞 {t.call}: {PHONE_VIEW}</a>
       </div>
     </section>
   );
