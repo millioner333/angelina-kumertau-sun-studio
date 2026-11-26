@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import photo from "@/assets/angelina_tan.png.asset.json";
 import { checkCaptcha, newCaptcha, type Captcha } from "@/lib/captcha";
@@ -47,6 +47,7 @@ const T = {
     errCaptcha: "Неверный ответ, попробуйте ещё раз", errFields: "Заполните имя и телефон",
     ok: "Спасибо! Мы скоро свяжемся с вами.",
     city: "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16", call: "Созвониться", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", sending: "Отправляем…",
+    privacy: "Политика конфиденциальности",
   },
   en: {
     nav: ["Services", "How it works", "Prices", "Book"],
@@ -71,6 +72,7 @@ const T = {
     errCaptcha: "Wrong answer, please try again", errFields: "Please enter your name and phone",
     ok: "Thank you! We'll be in touch soon.",
     city: "Kumertau, Karl Marx St. 29, 5th floor, studio 16", call: "Call us", errSend: "Could not send. Please give us a call.", sending: "Sending…",
+    privacy: "Privacy policy",
   },
 } as const;
 
@@ -184,7 +186,10 @@ function Index() {
         <div className="font-display text-3xl tracking-[0.3em] text-gold-gradient">ANGELINA</div>
         <p className="mt-3 text-sm text-muted-foreground">{t.city}</p>
         <a href={`tel:${PHONE_TEL}`} className="mt-6 inline-block rounded-full bg-gold-gradient px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">📞 {t.call}: {PHONE_VIEW}</a>
-        <p className="mt-6 text-xs text-muted-foreground/60">© {new Date().getFullYear()} ANGELINA</p>
+        <p className="mt-6 text-xs text-muted-foreground/60">
+          <Link to="/privacy" className="underline-offset-4 hover:text-primary hover:underline">{t.privacy}</Link>
+        </p>
+        <p className="mt-2 text-xs text-muted-foreground/60">© {new Date().getFullYear()} ANGELINA</p>
       </footer>
     </div>
   );

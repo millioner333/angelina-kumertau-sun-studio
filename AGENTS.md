@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Legal pages (privacy policy, footer) state only data the owner confirmed; fields he has not confirmed (ОГРНИП, e-mail) render as explicit "not filled in yet" placeholders instead of invented values, because publishing made-up regulator or contact data is a legal risk.
