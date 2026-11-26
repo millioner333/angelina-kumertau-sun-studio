@@ -4,6 +4,7 @@ import { LegalLinks } from "@/components/privacy-controls";
 
 const PHONE_TEL = "+79279499177";
 const PHONE_VIEW = "8 (927) 949-91-77";
+const EMAIL = "millioner333kai@gmail.com";
 const ADDRESS_RU = "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16";
 const ADDRESS_EN = "Kumertau, Karl Marx St. 29, 5th floor, studio 16";
 
@@ -46,9 +47,7 @@ const T = {
     phoneLabel: "Телефон",
     ogrnLabel: "ОГРНИП",
     innLabel: "ИНН",
-    legalAddressLabel: "Почтовый адрес оператора",
     emailLabel: "E-mail",
-    pending: "не указан — будет добавлен после уточнения",
     dataTitle: "Какие данные мы собираем",
     dataItems: [
       [
@@ -93,15 +92,15 @@ const T = {
       "По подтверждению оператора заявки и отметки о согласии в Telegram сейчас хранятся бессрочно. Бессрочное хранение не является автоматически допустимым: после достижения цели обработки данные должны быть удалены, если нет отдельного законного основания для их дальнейшего хранения. Автоматическое удаление переписки сайтом не настроено; удаление выполняет оператор вручную по запросу. Сроки статистики и сохранения выбора cookies указаны выше. Сам сайт не хранит введённые данные в localStorage и очищает поля после успешной отправки.",
     rightsTitle: "Ваши права",
     rightsText:
-      "Вы можете получить сведения об обработке и получателях, запросить доступ к своим данным, исправление, прекращение обработки или удаление, а также отозвать согласие и обратиться в Роскомнадзор. Для отзыва или удаления свяжитесь с оператором по указанному телефону либо лично в студии; назовите телефон из заявки и примерную дату обращения, чтобы оператор нашёл запись. Не отправляйте паспорт через форму. Оператор подтверждает запрос и вручную удаляет доступные ему сообщения с заявкой и отметкой согласия в Telegram, если нет законных оснований для дальнейшего хранения; срок и результат сообщает вам. Удаление копий у получателей и технических резервных копий Telegram сайт не может гарантировать. E-mail для письменных запросов пока не подтверждён. Запрос не отменяет законность обработки до отзыва.",
+      "Вы можете получить сведения об обработке и получателях, запросить доступ к своим данным, исправление, прекращение обработки или удаление, а также отозвать согласие и обратиться в Роскомнадзор. Для отзыва или удаления свяжитесь с оператором по указанному телефону либо лично в студии; назовите телефон из заявки и примерную дату обращения, чтобы оператор нашёл запись. Не отправляйте паспорт через форму. Оператор подтверждает запрос и вручную удаляет доступные ему сообщения с заявкой и отметкой согласия в Telegram, если нет законных оснований для дальнейшего хранения; срок и результат сообщает вам. Удаление копий у получателей и технических резервных копий Telegram сайт не может гарантировать. Письменные запросы направляйте на e-mail оператора: millionaire333kai@gmail.com. Запрос не отменяет законность обработки до отзыва.",
     cookiesTitle: "Cookies и защита данных",
     cookiesText: "Техническая категория необходима для работы сайта: хостинг Lovable устанавливает строго необходимый cookie, а выбор категорий сохраняется сайтом в localStorage. Аналитическая категория предоставляется Lovable. Маркетинговые сервисы не подключены, эта категория пока не используется. Изменить выбор можно в «Настройках cookies» внизу любой страницы. Предпросмотр доступен по HTTPS; адрес сайта после публикации также предоставляется по HTTPS. Доставка заявки в Telegram выполняется по HTTPS. Шифрование соединения не заменяет требования к хранению, доступу и локализации персональных данных; параметры инфраструктуры и передачи зарубежным сервисам оператору нужно проверить до начала обработки.",
     changesTitle: "Изменения",
     changesText:
-      "Новая редакция появляется на этой странице. Пока e-mail и почтовый адрес оператора не указаны, они будут добавлены после уточнения.",
+      "Новая редакция появляется на этой странице.",
     contact: "Позвонить оператору",
     footerNote:
-      "Почтовый адрес оператора и e-mail пока не подтверждены. Адрес выше — адрес студии. Уведомление Роскомнадзору этим сайтом не подано.",
+      "Адрес выше — адрес студии. Уведомление Роскомнадзору этим сайтом не подано.",
   },
   en: {
     back: "Home",
@@ -116,9 +115,7 @@ const T = {
     phoneLabel: "Phone",
     ogrnLabel: "Registration number (OGRNIP)",
     innLabel: "Tax identification number (INN)",
-    legalAddressLabel: "Operator postal address",
     emailLabel: "E-mail",
-    pending: "not filled in yet — to be added once confirmed",
     dataTitle: "What data we collect",
     dataItems: [
       [
@@ -163,15 +160,15 @@ const T = {
       "The operator confirms that Telegram requests and consent records are currently kept indefinitely. Indefinite retention is not automatically lawful: once the processing purpose is achieved, data must be deleted unless a separate legal retention ground applies. The site does not automatically delete chat messages; the operator handles deletion requests manually. Analytics and preference retention periods are stated above. Form data is not saved in localStorage and fields are cleared after a successful submission.",
     rightsTitle: "Your rights",
     rightsText:
-      "You can request information about processing and recipients, access, correction, cessation or deletion; withdraw consent; or contact Roskomnadzor. Call the operator at the number above or visit the studio, giving your booking phone number and approximate request date so the record can be found. Do not send your passport through the form. The operator confirms the request and manually deletes available Telegram messages and consent records unless lawful retention grounds apply, and communicates the timeframe and outcome. The site cannot guarantee deletion of recipients' copies or Telegram backups. The e-mail for written requests is not yet confirmed. Withdrawal does not invalidate earlier lawful processing.",
+      "You can request information about processing and recipients, access, correction, cessation or deletion; withdraw consent; or contact Roskomnadzor. Call the operator at the number above or visit the studio, giving your booking phone number and approximate request date so the record can be found. Do not send your passport through the form. The operator confirms the request and manually deletes available Telegram messages and consent records unless lawful retention grounds apply, and communicates the timeframe and outcome. The site cannot guarantee deletion of recipients' copies or Telegram backups. Send written requests to the operator's e-mail: millionaire333kai@gmail.com. Withdrawal does not invalidate earlier lawful processing.",
     cookiesTitle: "Cookies and data security",
     cookiesText: "Necessary tools operate the site: Lovable hosting sets a strictly necessary cookie, and the site saves category choices in localStorage. Analytics is provided by Lovable. No marketing services are connected; that category is currently unused. Reopen Cookie settings from any page footer. The preview uses HTTPS, and hosting provides an HTTPS address after publication. Requests to Telegram also use HTTPS. Encryption does not replace data retention, access and localization requirements; the operator must check infrastructure and overseas transfers before processing begins.",
     changesTitle: "Changes",
     changesText:
-      "A new version appears on this page. The operator postal address and e-mail are still missing and will be added once confirmed.",
+      "A new version appears on this page.",
     contact: "Call the operator",
     footerNote:
-      "The operator postal address and e-mail are not confirmed. The address above is the studio location. This site has not submitted a Roskomnadzor notification.",
+      "The address above is the studio location. This site has not submitted a Roskomnadzor notification.",
   },
 } as const;
 
@@ -239,13 +236,13 @@ function PrivacyPage() {
               <dt className="text-muted-foreground">{t.innLabel}</dt>
               <dd>026206690993</dd>
             </div>
-            <div className="flex flex-wrap justify-between gap-2 border-b py-3">
-              <dt className="text-muted-foreground">{t.legalAddressLabel}</dt>
-              <dd className="italic text-muted-foreground">{t.pending}</dd>
-            </div>
             <div className="flex flex-wrap justify-between gap-2 py-3">
               <dt className="text-muted-foreground">{t.emailLabel}</dt>
-              <dd className="italic text-muted-foreground">{t.pending}</dd>
+              <dd>
+                <a href={`mailto:${EMAIL}`} className="text-primary hover:underline">
+                  {EMAIL}
+                </a>
+              </dd>
             </div>
           </dl>
         </section>

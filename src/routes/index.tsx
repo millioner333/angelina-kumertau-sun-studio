@@ -51,7 +51,7 @@ const T = {
     city: "г. Кумертау, ул. Карла Маркса, 29, этаж 5, студия 16", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", sending: "Отправляем…",
     privacy: "Политика конфиденциальности",
     consent: "Даю самозанятому Кожарову Артёму Игоревичу (ИНН 026206690993) согласие на обработку моего имени и телефона для обратного звонка и записи на процедуру ANGELINA, включая передачу заявки оператору через Telegram.",
-    withdrawal: "Отозвать согласие или запросить удаление данных можно у оператора — контакты и порядок указаны в политике.",
+    withdrawal: "Отозвать согласие или запросить удаление данных можно, написав оператору на millionaire333kai@gmail.com; порядок указан в политике.",
     errConsent: "Для отправки заявки необходимо согласие на обработку данных.",
   },
   en: {
@@ -79,7 +79,7 @@ const T = {
     city: "Kumertau, Karl Marx St. 29, 5th floor, studio 16", errSend: "Could not send. Please give us a call.", sending: "Sending…",
     privacy: "Privacy policy",
     consent: "I consent to self-employed Kozharov Artem Igorevich (INN 026206690993) processing my name and phone number to call me back and book an ANGELINA session, including sending the request to the operator via Telegram.",
-    withdrawal: "You can withdraw consent or request deletion by contacting the operator; contact details and instructions are in the policy.",
+    withdrawal: "You can withdraw consent or request deletion by writing to the operator at millionaire333kai@gmail.com; the procedure is described in the policy.",
     errConsent: "Consent to data processing is required to send a booking request.",
   },
 } as const;

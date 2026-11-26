@@ -4,5 +4,5 @@
 - [x] Verify consent controls, forms and mobile presentation.
 - [x] Apply confirmed INN 026206690993 and self-employed status everywhere.
 - [x] Reflect the owner's confirmed indefinite Telegram retention, without claiming it is lawful.
-- [ ] Confirm operator postal address and e-mail (waiting for owner).
+- [x] Use confirmed e-mail millionaire333kai@gmail.com and INN 026206690993 as the operator identifier; no separate postal address.
 - [ ] Submit Roskomnadzor notification (waiting for complete operator information and authorized submission).
