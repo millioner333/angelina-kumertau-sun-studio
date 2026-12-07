@@ -109,7 +109,7 @@ function Index() {
       </header>
 
       <section id="top" className="relative flex min-h-[100svh] items-end">
-        <video src={HERO_VIDEO || undefined} poster={photo.url} autoPlay muted loop playsInline
+        <video src={HERO_VIDEO || undefined} poster={photo.url} preload="auto" autoPlay muted loop playsInline
           className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-hero-fade" />
         {Array.from({ length: 14 }).map((_, i) => (

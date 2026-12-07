@@ -35,3 +35,5 @@ use the editor.
 - Validate booking consent with the shared schema on the client and server and include its version and receipt time in the operator's message, so unchecked submissions cannot reach Telegram.
 
 - Legal pages (privacy policy, footer) state only data the owner confirmed; fields he has not confirmed (ОГРНИП, e-mail) render as explicit "not filled in yet" placeholders instead of invented values, because publishing made-up regulator or contact data is a legal risk.
+
+- Hero video is served from public/media (local file, preload="auto"), not a CDN asset URL, because the owner asked for eager local loading.
