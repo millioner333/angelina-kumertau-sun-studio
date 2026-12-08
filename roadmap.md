@@ -6,3 +6,4 @@
 - [x] Reflect the owner's confirmed indefinite Telegram retention, without claiming it is lawful.
 - [x] Use confirmed e-mail millionaire333kai@gmail.com and INN 026206690993 as the operator identifier; no separate postal address.
 - [ ] Submit Roskomnadzor notification (waiting for complete operator information and authorized submission).
+- [x] Replace the studio photo and create a local eager-loading animation from the owner's new source.

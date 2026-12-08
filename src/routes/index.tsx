@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import photo from "@/assets/angelina_tan.png.asset.json";
+import photo from "@/assets/angelina-studio-photo.jpg.asset.json";
 import { checkCaptcha, newCaptcha, type Captcha } from "@/lib/captcha";
 import { HERO_VIDEO } from "@/lib/media";
 import { sendBooking } from "@/lib/booking.functions";
@@ -109,7 +109,7 @@ function Index() {
       </header>
 
       <section id="top" className="relative flex min-h-[100svh] items-end">
-        <video src={HERO_VIDEO || undefined} poster={photo.url} preload="auto" autoPlay muted loop playsInline
+        <video src={HERO_VIDEO} poster={photo.url} preload="auto" autoPlay muted loop playsInline
           className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-hero-fade" />
         {Array.from({ length: 14 }).map((_, i) => (
@@ -156,7 +156,7 @@ function Index() {
       <section id="how" className="relative">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-2">
           <div className="relative">
-            <img src={photo.url} alt="ANGELINA" loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover shadow-glow" />
+            <img src={photo.url} alt="ANGELINA" loading="eager" className="aspect-[4/5] w-full rounded-lg object-cover shadow-glow" />
             <div className="absolute -bottom-5 -right-3 rounded-full bg-gold-gradient px-6 py-3 font-display text-lg italic text-primary-foreground">ANGELINA</div>
           </div>
           <div>

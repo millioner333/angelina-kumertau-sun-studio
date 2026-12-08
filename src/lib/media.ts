@@ -1,1 +1,1 @@
-export const HERO_VIDEO = "/media/angelina_glow.mp4";
+export const HERO_VIDEO = "/media/angelina-studio-loop.mp4";
